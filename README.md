@@ -35,7 +35,7 @@ macOS normally puts your laptop to sleep the moment you shut the lid unless you'
 ## 📦 Installation
 
 ### Get FoldAwake on Gumroad (recommended)
-**[monolabapps.gumroad.com/l/foldawake](https://monolabapps.gumroad.com/l/foldawake)** gives you the ready-to-use app as a DMG, plus future updates. Open the DMG and drag `FoldAwake.app` to `/Applications`.
+**[monolabapps.gumroad.com/l/foldawake](https://monolabapps.gumroad.com/l/foldawake)** gives you the ready-to-use app as a DMG, plus future updates — or get all four utilities together in the **[MonoLab 4-App Bundle](https://monolabapps.gumroad.com/l/suite)**. Open the DMG and drag `FoldAwake.app` to `/Applications`.
 
 > **First launch:** MonoLab apps are not notarized by Apple yet. If macOS says the app can't be verified, right-click the app → **Open** (or System Settings → Privacy & Security → **Open Anyway**) once.
 
