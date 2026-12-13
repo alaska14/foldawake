@@ -23,6 +23,8 @@ extern CFTypeRef IOHIDServiceClientCopyProperty(IOHIDServiceClientRef service, C
 extern IOHIDEventRef IOHIDServiceClientCopyEvent(IOHIDServiceClientRef service, int64_t type, int32_t options, int64_t to);
 extern double IOHIDEventGetFloatValue(IOHIDEventRef event, int32_t field);
 
+#import "UpdateChecker.h"
+
 @interface AppDelegate : NSObject <NSApplicationDelegate>
 @property (strong, nonatomic) NSStatusItem *statusItem;
 @property (strong, nonatomic) NSTimer *brightnessCacheTimer;
@@ -67,6 +69,10 @@ static void powerNotificationCallback(void *refCon, io_service_t service, natura
 
 - (void)applicationDidFinishLaunching:(NSNotification *)notification {
     [self checkAuthorizationOnLaunch];
+    // Update check: once a day, one notification per new version, silent when offline.
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(20 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        [MonoLabUpdates silentCheck];
+    });
 
     // Load CoreBrightness framework for keyboard illumination control
     [[NSBundle bundleWithPath:@"/System/Library/PrivateFrameworks/CoreBrightness.framework"] load];
@@ -786,8 +792,12 @@ static void powerNotificationCallback(void *refCon, io_service_t service, natura
     });
 }
 
-- (void)openFeedback {
-    [[NSWorkspace sharedWorkspace] openURL:[NSURL URLWithString:@"https://github.com/alaska14/foldawake/issues"]];
+- (void)checkForUpdates {
+    [MonoLabUpdates manualCheck];
+}
+
+- (void)reportBug {
+    [MonoLabUpdates reportProblem];
 }
 
 - (void)showMenu {
@@ -834,9 +844,13 @@ static void powerNotificationCallback(void *refCon, io_service_t service, natura
 
     [menu addItem:[NSMenuItem separatorItem]];
 
-    NSMenuItem *feedbackItem = [[NSMenuItem alloc] initWithTitle:@"💬 Send Feedback / Feature Request..." action:@selector(openFeedback) keyEquivalent:@""];
-    feedbackItem.target = self;
-    [menu addItem:feedbackItem];
+    NSMenuItem *updateItem = [[NSMenuItem alloc] initWithTitle:@"Check for Updates..." action:@selector(checkForUpdates) keyEquivalent:@""];
+    updateItem.target = self;
+    [menu addItem:updateItem];
+
+    NSMenuItem *bugItem = [[NSMenuItem alloc] initWithTitle:@"🐞 Report a Bug / Send Feedback..." action:@selector(reportBug) keyEquivalent:@""];
+    bugItem.target = self;
+    [menu addItem:bugItem];
 
     NSMenuItem *aboutItem = [[NSMenuItem alloc] initWithTitle:@"About FoldAwake" action:@selector(showAbout) keyEquivalent:@""];
     aboutItem.target = self;
@@ -955,6 +969,14 @@ static void powerNotificationCallback(void *refCon, io_service_t service, natura
 
 int main(int argc, const char * argv[]) {
     @autoreleasepool {
+        NSMutableArray<NSString *> *monolabArgs = [NSMutableArray array];
+        for (int i = 0; i < argc; i++) [monolabArgs addObject:@(argv[i])];
+        [MonoLabUpdates configureWithAppKey:@"FoldAwake"
+                                 productURL:@"https://monolabapps.gumroad.com/l/foldawake"
+                                       repo:@"foldawake"
+                                diagnostics:nil];
+        if ([MonoLabUpdates handleArguments:monolabArgs]) return 0;
+
         NSApplication *app = [NSApplication sharedApplication];
         AppDelegate *delegate = [[AppDelegate alloc] init];
         app.delegate = delegate;

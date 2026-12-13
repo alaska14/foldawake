@@ -31,6 +31,11 @@ macOS normally puts your laptop to sleep the moment you shut the lid unless you'
 
 ---
 
+## 🔔 Updates & Bug Reports
+
+- **Check for Updates…** in the menu asks once a day whether a newer version exists, and says so when one does (a notification, at most once per version).
+- **Report a Bug…** opens a pre-filled issue with your app version, macOS build and Mac model already in it, so a fix can start immediately.
+
 ## 📦 Installation
 
 ### Get FoldAwake on Gumroad (recommended)
