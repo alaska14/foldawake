@@ -60,4 +60,13 @@ Have a suggestion, found an edge case, or want to report a bug?
 - **[Open an Issue](https://github.com/alaska14/foldawake/issues)** right here on GitHub.
 - Bought it on Gumroad? Just reply to your receipt email.
 
-Crafted with care by **MonoLab**.
+## Part of the MonoLab Suite
+
+Explore the full **[MonoLab](https://alaska14.github.io/monolab/)** native macOS utility suite — or get all four apps together in the **[MonoLab 4-App Bundle ($6.99, save 40%)](https://monolabapps.gumroad.com/l/suite)**, or install via **[Homebrew](https://github.com/alaska14/homebrew-monolab)** (`brew tap alaska14/monolab && brew trust alaska14/monolab`):
+
+* **[ChargeWatts](https://github.com/alaska14/chargewatts)** ([page](https://alaska14.github.io/monolab/chargewatts.html) · [MacBase](https://macbase.app/apps/chargewatts)) — Native battery replacement showing live charging wattage and current draw.
+* **[BrightKeys](https://github.com/alaska14/brightkeys)** ([page](https://alaska14.github.io/monolab/brightkeys.html) · [MacBase](https://macbase.app/apps/brightkeys)) — Restore F5/F6 keyboard backlight keys on Apple Silicon.
+* **[FoldAwake](https://github.com/alaska14/foldawake)** ([page](https://alaska14.github.io/monolab/foldawake.html) · [MacBase](https://macbase.app/apps/foldawake)) — Keep your MacBook awake with the lid shut.
+* **[CleanKeys](https://github.com/alaska14/cleankeys)** ([page](https://alaska14.github.io/monolab/cleankeys.html) · [MacBase](https://macbase.app/apps/cleankeys)) — Adjust volume & brightness without the on-screen HUD popups.
+
+Crafted with care by **[MonoLab](https://alaska14.github.io/monolab/)** · [Gumroad](https://monolabapps.gumroad.com) · [Affiliates (30% / 50%)](https://monolabapps.gumroad.com/affiliates).
